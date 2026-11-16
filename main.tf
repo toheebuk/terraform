@@ -115,6 +115,8 @@ resource "aws_instance" "my_app_server" {
 user_data = file("script.sh")
 
 user_data_replace_on_change = true
+
+
   tags = {
     name = "${var.env_prefix}-server"
       }

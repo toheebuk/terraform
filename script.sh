@@ -2,5 +2,5 @@
 sudo yum update -y
 sudo yum install docker -y 
 systemctl start docker
-usermod -aG docker ec2-user
+sudo usermod -aG docker ec2-user
 docker run -d -p 8080:80 nginx
