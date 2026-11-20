@@ -43,7 +43,7 @@ data "aws_ami" "amazon_latest_linux_image" {
   public_key = file(var.public_key_location)
 }
 
-resource "aws_instance" "myapp-server" {
+resource "aws_instance" "my-app-server" {
   ami = data.aws_ami.amazon_latest_linux_image.id
   instance_type = var.instance_type
 
@@ -54,13 +54,13 @@ resource "aws_instance" "myapp-server" {
   associate_public_ip_address = true
   key_name = aws_key_pair.ssh_key.key_name
 
-user_data = file("script.sh")
+user_data = file("${path.module}/script.sh")
 
 user_data_replace_on_change = true
 
 
   tags = {
-    name = "${var.env_prefix}-server"
+    Name = "${var.env_prefix}-server"
       }
   }
 

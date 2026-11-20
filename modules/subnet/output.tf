@@ -1,3 +1,3 @@
 output "subnet"{
-value = aws_subnet.my-app-subnet-1
+value = aws_subnet.my-app-subnet
 }
