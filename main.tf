@@ -24,12 +24,12 @@ resource "aws_vpc" "my-app-vpc" {
    source = "./modules/webserver"
    env_prefix = var.env_prefix
    avail_zone = var.avail_zone
-   my-ip = var. my-ip 
+   my-ip = var.my-ip 
    instance_type = var.instance_type
-   public_key_location = var. public_key_location
+   public_key_location = var.public_key_location
    vpc_id = var.vpc_id
    image_name = var.image_name
-   subnet_id =  module.my-app-subnet
+   subnet_id =  module.my-app-subnet.subnet.id
  }
 
 

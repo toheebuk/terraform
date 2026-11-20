@@ -27,10 +27,9 @@ egress {
 data "aws_ami" "amazon_latest_linux_image" {
   most_recent = true
  owners = ["amazon"]
-
-  filter {
+ filter {
     name   = "name"
-    values = ["var.image_name"]
+    values = [var.image_name]
   }
 
   filter {
@@ -39,15 +38,13 @@ data "aws_ami" "amazon_latest_linux_image" {
   }
 }
 
-   
-
-resource "aws_key_pair" "ssh_key" {
+  resource "aws_key_pair" "ssh_key" {
   key_name   = "my-key"
   public_key = file(var.public_key_location)
 }
 
-resource "aws_instance" "my_app_server" {
-  ami = data.aws_ami.amazon_latest_linux_image.id 
+resource "aws_instance" "myapp-server" {
+  ami = data.aws_ami.amazon_latest_linux_image.id
   instance_type = var.instance_type
 
   subnet_id = var.subnet_id

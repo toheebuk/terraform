@@ -1,3 +1,3 @@
 output "instance" {
-    value = aws_instance.my_app_server
+    value = aws_instance.myapp-server
 }
