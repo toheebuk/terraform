@@ -12,7 +12,7 @@ module "my-app-vpc" {
   source  = "terraform-aws-modules/vpc/aws"
   version = "6.8.0"
 
-  name = "my-app-vpc"
+  name = "my-app-vpc" 
   cidr = var.vpc_cidr_block
   private_subnets = var.private_subnet_cidr_blocks
   public_subnets = var.public_subnet_cidr_blocks
@@ -33,4 +33,4 @@ module "my-app-vpc" {
      "kubernetes.io/cluster/my-app-eks-cluster" = "shared" 
      "kubernetes.io/role/internal-elb" = "1"
 }
-}
+} 
